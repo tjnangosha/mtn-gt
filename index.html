@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Y'ello</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --yellow: #FFCB00;
+      --yellow-deep: #F5B800;
+      --black: #0A0A0A;
+      --white: #FEFEFE;
+    }
+
+    body {
+      background-color: var(--black);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Radial glow background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, #ffcb0022 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 180px;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Thin horizontal rule above logo */
+    .rule {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--yellow));
+      margin-bottom: 32px;
+      animation: growDown 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transform-origin: top;
+    }
+
+    .logo-wrap {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 0 1px #ffcb0040,
+        0 0 40px #ffcb0055,
+        0 0 80px #ffcb0022;
+      animation: pulsate 3s 1.5s ease-in-out infinite;
+      margin-bottom: 44px;
+    }
+
+    .logo-wrap img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .yelllo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 18vw, 180px);
+      color: var(--yellow);
+      letter-spacing: 0.06em;
+      line-height: 0.85;
+      text-shadow:
+        0 0 60px #ffcb0066,
+        0 2px 0 #a07800,
+        0 4px 30px #0005;
+      animation: fadeUp 1s 0.2s both;
+      user-select: none;
+    }
+
+    .apostrophe {
+      /* color: var(--white); */
+      opacity: 0.7;
+    }
+
+    .tagline {
+      margin-top: 20px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(13px, 2vw, 17px);
+      color: #ffffff55;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      animation: fadeUp 1s 0.5s both;
+    }
+
+    .rule-bottom {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to top, transparent, var(--yellow));
+      margin-top: 32px;
+      animation: growUp 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transform-origin: bottom;
+    }
+
+    /* Decorative corner accents */
+    .corner {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      border-color: #ffcb0030;
+      border-style: solid;
+      z-index: 1;
+      animation: fadeIn 1.5s 0.8s both;
+    }
+    .corner-tl { top: 24px; left: 24px; border-width: 1px 0 0 1px; }
+    .corner-tr { top: 24px; right: 24px; border-width: 1px 1px 0 0; }
+    .corner-bl { bottom: 24px; left: 24px; border-width: 0 0 1px 1px; }
+    .corner-br { bottom: 24px; right: 24px; border-width: 0 1px 1px 0; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes growDown {
+      from { transform: scaleY(0); opacity: 0; }
+      to   { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes growUp {
+      from { transform: scaleY(0); opacity: 0; }
+      to   { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes pulsate {
+      0%, 100% { box-shadow: 0 0 0 1px #ffcb0040, 0 0 40px #ffcb0055, 0 0 80px #ffcb0022; }
+      50%       { box-shadow: 0 0 0 1px #ffcb0060, 0 0 60px #ffcb0088, 0 0 120px #ffcb0044; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="container">
+    <div class="rule"></div>
+    <div class="yelllo">Y<span class="apostrophe yelllo">'</span>ello</div>
+    <div class="rule-bottom"></div>
+  </div>
+
+</body>
+</html>
